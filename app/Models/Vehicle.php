@@ -22,4 +22,9 @@ class Vehicle extends Model
     {
         return $this->hasMany(ServiceRecord::class);
     }
+
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
 }
