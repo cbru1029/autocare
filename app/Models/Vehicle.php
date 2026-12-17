@@ -17,4 +17,9 @@ class Vehicle extends Model
         'mileage',
         'slug',
     ];
+
+    public function serviceRecords()
+    {
+        return $this->hasMany(ServiceRecord::class);
+    }
 }

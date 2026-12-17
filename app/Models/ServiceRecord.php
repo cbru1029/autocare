@@ -17,4 +17,14 @@ class ServiceRecord extends Model
         'cost',
         'notes',
     ];
+
+    public function vehicle()
+    {
+        return $this->belongsTo(Vehicle::class);
+    }
+
+    public function serviceType()
+    {
+        return $this->belongsTo(ServiceType::class);
+    }
 }

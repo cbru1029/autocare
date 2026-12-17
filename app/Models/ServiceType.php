@@ -14,4 +14,9 @@ class ServiceType extends Model
         'description',
         'interval_km',
     ];
+
+    public function serviceRecords()
+    {
+        return $this->hasMany(ServiceRecord::class);
+    }
 }
