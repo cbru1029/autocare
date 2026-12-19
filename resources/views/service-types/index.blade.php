@@ -58,10 +58,31 @@
                         </td>
 
                         <td>
+
+                            <a href="{{ route('service-types.show', $serviceType) }}"
+                               class="btn btn-sm btn-info">
+                                View
+                            </a>
+
                             <a href="{{ route('service-types.edit', $serviceType) }}"
                                class="btn btn-sm btn-warning">
                                 Edit
                             </a>
+
+                            <form method="POST"
+                                  action="{{ route('service-types.destroy', $serviceType) }}"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Delete this service type?')">
+
+                                @csrf
+                                @method('DELETE')
+
+                                <button class="btn btn-sm btn-danger">
+                                    Delete
+                                </button>
+
+                            </form>
+
                         </td>
                     </tr>
 

@@ -10,5 +10,4 @@ Route::get('/', function () {
 
 Route::resource('vehicles', VehicleController::class);
 
-Route::resource('service-types', ServiceTypeController::class)
-    ->only(['index', 'create', 'store', 'edit', 'update']);
+Route::resource('service-types', ServiceTypeController::class);

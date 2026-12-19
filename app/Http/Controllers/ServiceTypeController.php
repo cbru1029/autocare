@@ -34,6 +34,13 @@ class ServiceTypeController extends Controller
             ->with('success', 'Service type added successfully.');
     }
 
+    public function show(ServiceType $serviceType)
+    {
+        $serviceType->load('serviceRecords.vehicle');
+
+        return view('service-types.show', compact('serviceType'));
+    }
+
     public function edit(ServiceType $serviceType)
     {
         return view('service-types.form', compact('serviceType'));
@@ -47,6 +54,19 @@ class ServiceTypeController extends Controller
 
         return redirect()->route('service-types.index')
             ->with('success', 'Service type updated successfully.');
+    }
+
+    public function destroy(ServiceType $serviceType)
+    {
+        if ($serviceType->serviceRecords()->exists()) {
+            return redirect()->route('service-types.index')
+                ->with('error', 'Cannot delete a service type with existing service records.');
+        }
+
+        $serviceType->delete();
+
+        return redirect()->route('service-types.index')
+            ->with('success', 'Service type deleted successfully.');
     }
 
     private function validateServiceType(
