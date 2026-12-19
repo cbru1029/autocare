@@ -36,6 +36,11 @@
                     Service Types
                 </a>
 
+                <a class="nav-link text-white"
+                   href="{{ route('service-records.index') }}">
+                    Service Records
+                </a>
+
             </div>
 
         </div>
