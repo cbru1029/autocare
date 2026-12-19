@@ -24,11 +24,18 @@
                 AutoCare
             </a>
 
-            <div class="navbar-nav">
+            <div class="navbar-nav flex-row gap-3">
+
                 <a class="nav-link text-white"
                    href="{{ route('vehicles.index') }}">
                     Vehicles
                 </a>
+
+                <a class="nav-link text-white"
+                   href="{{ route('service-types.index') }}">
+                    Service Types
+                </a>
+
             </div>
 
         </div>
