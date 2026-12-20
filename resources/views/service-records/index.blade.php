@@ -62,10 +62,29 @@
 
                         <td>
 
+                            <a href="{{ route('service-records.show', $record) }}"
+                               class="btn btn-sm btn-info">
+                                View
+                            </a>
+
                             <a href="{{ route('service-records.edit', $record) }}"
                                class="btn btn-sm btn-warning">
                                 Edit
                             </a>
+
+                            <form method="POST"
+                                  action="{{ route('service-records.destroy', $record) }}"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Delete this service record?')">
+
+                                @csrf
+                                @method('DELETE')
+
+                                <button class="btn btn-sm btn-danger">
+                                    Delete
+                                </button>
+
+                            </form>
 
                         </td>
 

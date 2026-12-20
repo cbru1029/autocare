@@ -36,6 +36,13 @@ class ServiceRecordController extends Controller
             ->with('success', 'Service record added successfully.');
     }
 
+    public function show(ServiceRecord $serviceRecord)
+    {
+        $serviceRecord->load('vehicle', 'serviceType');
+
+        return view('service-records.show', compact('serviceRecord'));
+    }
+
     public function edit(ServiceRecord $serviceRecord)
     {
         return $this->form($serviceRecord);
@@ -49,6 +56,14 @@ class ServiceRecordController extends Controller
 
         return redirect()->route('service-records.index')
             ->with('success', 'Service record updated successfully.');
+    }
+
+    public function destroy(ServiceRecord $serviceRecord)
+    {
+        $serviceRecord->delete();
+
+        return redirect()->route('service-records.index')
+            ->with('success', 'Service record deleted successfully.');
     }
 
     private function form(ServiceRecord $serviceRecord)
