@@ -4,7 +4,16 @@
 
 @section('content')
 
-<h1 class="mb-4">Service Records</h1>
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h1>Service Records</h1>
+
+    <a href="{{ route('service-records.create') }}"
+       class="btn btn-primary">
+        + Add Service Record
+    </a>
+
+</div>
 
 <p class="text-muted">
     View vehicle maintenance history and servicing expenses.
@@ -22,6 +31,7 @@
                     <th>Service Date</th>
                     <th>Mileage</th>
                     <th>Cost</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
@@ -30,6 +40,7 @@
                 @forelse($serviceRecords as $record)
 
                     <tr>
+
                         <td>
                             <a href="{{ route('vehicles.show', $record->vehicle) }}">
                                 {{ $record->vehicle->make }}
@@ -48,12 +59,22 @@
                         <td>{{ number_format($record->mileage) }} km</td>
 
                         <td>€{{ number_format($record->cost, 2) }}</td>
+
+                        <td>
+
+                            <a href="{{ route('service-records.edit', $record) }}"
+                               class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
+
+                        </td>
+
                     </tr>
 
                 @empty
 
                     <tr>
-                        <td colspan="5" class="text-center py-4">
+                        <td colspan="6" class="text-center py-4">
                             No service records found.
                         </td>
                     </tr>

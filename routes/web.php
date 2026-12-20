@@ -14,4 +14,4 @@ Route::resource('vehicles', VehicleController::class);
 Route::resource('service-types', ServiceTypeController::class);
 
 Route::resource('service-records', ServiceRecordController::class)
-    ->only(['index']);
+    ->only(['index', 'create', 'store', 'edit', 'update']);
