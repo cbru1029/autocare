@@ -19,6 +19,119 @@
     View vehicle maintenance history and servicing expenses.
 </p>
 
+<form method="GET"
+      action="{{ route('service-records.index') }}"
+      class="row g-2 mb-4">
+
+    <div class="col-md-3">
+
+        <label for="vehicle_id" class="form-label">
+            Vehicle
+        </label>
+
+        <select name="vehicle_id"
+                id="vehicle_id"
+                class="form-select">
+
+            <option value="">All Vehicles</option>
+
+            @foreach($vehicles as $vehicle)
+
+                <option value="{{ $vehicle->id }}"
+                    @selected($vehicleId == $vehicle->id)>
+
+                    {{ $vehicle->make }}
+                    {{ $vehicle->model }}
+                    ({{ $vehicle->registration_number }})
+
+                </option>
+
+            @endforeach
+
+        </select>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <label for="service_type_id" class="form-label">
+            Service Type
+        </label>
+
+        <select name="service_type_id"
+                id="service_type_id"
+                class="form-select">
+
+            <option value="">All Service Types</option>
+
+            @foreach($serviceTypes as $serviceType)
+
+                <option value="{{ $serviceType->id }}"
+                    @selected($serviceTypeId == $serviceType->id)>
+
+                    {{ $serviceType->name }}
+
+                </option>
+
+            @endforeach
+
+        </select>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <label for="sort" class="form-label">
+            Sort By
+        </label>
+
+        <select name="sort"
+                id="sort"
+                class="form-select">
+
+            <option value="newest"
+                @selected($sort === 'newest')>
+                Newest First
+            </option>
+
+            <option value="oldest"
+                @selected($sort === 'oldest')>
+                Oldest First
+            </option>
+
+            <option value="highest_cost"
+                @selected($sort === 'highest_cost')>
+                Highest Cost
+            </option>
+
+            <option value="lowest_cost"
+                @selected($sort === 'lowest_cost')>
+                Lowest Cost
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="col-md-3 d-flex align-items-end gap-2">
+
+        <button type="submit" class="btn btn-dark">
+            Filter
+        </button>
+
+        <a href="{{ route('service-records.index') }}"
+           class="btn btn-outline-secondary">
+            Reset
+        </a>
+
+    </div>
+
+</form>
+
+<p class="text-muted">
+    {{ $serviceRecords->count() }} service record(s) found.
+</p>
+
 <div class="card shadow-sm">
     <div class="table-responsive">
 

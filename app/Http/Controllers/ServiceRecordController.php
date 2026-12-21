@@ -10,14 +10,73 @@ use Illuminate\Validation\ValidationException;
 
 class ServiceRecordController extends Controller
 {
-    public function index()
-    {
-        $serviceRecords = ServiceRecord::with('vehicle', 'serviceType')
-            ->orderBy('service_date', 'desc')
-            ->get();
+public function index(Request $request)
+{
+    $query = ServiceRecord::with('vehicle', 'serviceType');
 
-        return view('service-records.index', compact('serviceRecords'));
+    $vehicles = Vehicle::orderBy('make')
+        ->orderBy('model')
+        ->get();
+
+    $serviceTypes = ServiceType::orderBy('name')->get();
+
+    $vehicleId = filter_var(
+        $request->query('vehicle_id'),
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    $serviceTypeId = filter_var(
+        $request->query('service_type_id'),
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    if ($vehicleId) {
+        $query->where('vehicle_id', $vehicleId);
     }
+
+    if ($serviceTypeId) {
+        $query->where('service_type_id', $serviceTypeId);
+    }
+
+    $sort = $request->query('sort', 'newest');
+
+    if (!in_array($sort, [
+        'newest', 'oldest', 'highest_cost', 'lowest_cost'
+    ], true)) {
+        $sort = 'newest';
+    }
+
+    switch ($sort) {
+        case 'oldest':
+            $query->orderBy('service_date', 'asc');
+            break;
+
+        case 'highest_cost':
+            $query->orderBy('cost', 'desc');
+            break;
+
+        case 'lowest_cost':
+            $query->orderBy('cost', 'asc');
+            break;
+
+        default:
+            $query->orderBy('service_date', 'desc');
+            break;
+    }
+
+    $serviceRecords = $query->orderBy('id', 'desc')->get();
+
+    return view('service-records.index', compact(
+        'serviceRecords',
+        'vehicles',
+        'serviceTypes',
+        'vehicleId',
+        'serviceTypeId',
+        'sort'
+    ));
+}
 
     public function create()
     {
