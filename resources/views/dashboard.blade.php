@@ -185,4 +185,123 @@
 
 </div>
 
+<div class="mt-5">
+
+    <h2 class="mb-3">Maintenance Reminders</h2>
+
+    <p class="text-muted">
+        Upcoming and overdue maintenance based on vehicle mileage.
+    </p>
+
+    <div class="card shadow-sm">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Service Type</th>
+                        <th>Current Mileage</th>
+                        <th>Last Service</th>
+                        <th>Next Service</th>
+                        <th>Remaining</th>
+                        <th>Status</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @forelse($reminders as $reminder)
+
+                        <tr>
+
+                            <td>
+                                <a href="{{ route('vehicles.show', $reminder['vehicle']) }}">
+                                    {{ $reminder['vehicle']->make }}
+                                    {{ $reminder['vehicle']->model }}
+                                </a>
+                            </td>
+
+                            <td>
+                                {{ $reminder['serviceType']->name }}
+                            </td>
+
+                            <td>
+                                {{ number_format($reminder['vehicle']->mileage) }} km
+                            </td>
+
+                            <td>
+                                @if($reminder['lastMileage'] !== null)
+
+                                    {{ number_format($reminder['lastMileage']) }} km
+
+                                @else
+
+                                    -
+
+                                @endif
+                            </td>
+
+                            <td>
+                                @if($reminder['nextMileage'] !== null)
+
+                                    {{ number_format($reminder['nextMileage']) }} km
+
+                                @else
+
+                                    -
+
+                                @endif
+                            </td>
+
+                            <td>
+                                @if($reminder['remaining'] === null)
+
+                                    -
+
+                                @elseif($reminder['remaining'] < 0)
+
+                                    <span class="text-danger">
+                                        {{ number_format(abs($reminder['remaining'])) }} km overdue
+                                    </span>
+
+                                @else
+
+                                    {{ number_format($reminder['remaining']) }} km
+
+                                @endif
+                            </td>
+
+                            <td>
+                                <span class="badge text-bg-{{ $reminder['badge'] }}">
+                                    {{ $reminder['status'] }}
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    @empty
+
+                        <tr>
+                            <td colspan="7" class="text-center py-4">
+                                No maintenance reminders available.
+                            </td>
+                        </tr>
+
+                    @endforelse
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
 @endsection
