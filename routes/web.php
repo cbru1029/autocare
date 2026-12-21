@@ -4,10 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\VehicleController;
 use App\Http\Controllers\ServiceTypeController;
 use App\Http\Controllers\ServiceRecordController;
+use App\Http\Controllers\DashboardController;
 
-Route::get('/', function () {
-    return redirect()->route('vehicles.index');
-});
+Route::get('/', [DashboardController::class, 'index'])
+    ->name('dashboard');
 
 Route::resource('vehicles', VehicleController::class);
 

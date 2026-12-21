@@ -17,14 +17,20 @@
 <body class="bg-light">
 
     <nav class="navbar navbar-dark bg-dark">
+
         <div class="container">
 
             <a class="navbar-brand fw-bold"
-               href="{{ url('/') }}">
+               href="{{ route('dashboard') }}">
                 AutoCare
             </a>
 
-            <div class="navbar-nav flex-row gap-3">
+            <div class="navbar-nav flex-row flex-wrap gap-3">
+
+                <a class="nav-link text-white"
+                   href="{{ route('dashboard') }}">
+                    Dashboard
+                </a>
 
                 <a class="nav-link text-white"
                    href="{{ route('vehicles.index') }}">
@@ -44,6 +50,7 @@
             </div>
 
         </div>
+
     </nav>
 
     <main class="container py-4">
